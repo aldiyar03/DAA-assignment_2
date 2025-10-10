@@ -1,0 +1,6 @@
+algo,n,distribution,gaps,elapsed_us,comparisons,swaps,array_accesses,allocations
+ShellSort,10000,random,KNUTH-SWAP,4874,0,0,0,0
+ShellSort,10000,random,KNUTH-SWAP,2147,0,0,0,0
+ShellSort,10000,random,KNUTH-SWAP,2183,0,0,0,0
+ShellSort,10000,random,KNUTH-SWAP,1606,0,0,0,0
+ShellSort,10000,random,KNUTH-SWAP,1611,0,0,0,0
