@@ -3,9 +3,9 @@ package cli;
 import algorithms.ShellSort;
 import algorithms.ShellSort.GapScheme;
 import metrics.PerformanceTracker;
-
 import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Random;
 
 public class BenchmarkRunner {
@@ -15,10 +15,12 @@ public class BenchmarkRunner {
         String schemeStr = parseStrArg(args, "--gaps", "KNUTH");
         boolean swapInner = Boolean.parseBoolean(parseStrArg(args, "--swapInner", "true"));
         int trials = parseIntArg(args, "--trials", 5);
-        String out = parseStrArg(args, "--out", "benchmark.csv");
+        String out = parseStrArg(args, "--out", "docs/performance-plots/results.csv");
+
         GapScheme scheme = GapScheme.valueOf(schemeStr.toUpperCase());
         ShellSort sorter = new ShellSort(scheme, swapInner);
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(out))) {
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(out, true))) {
             PerformanceTracker hdr = new PerformanceTracker();
             bw.write(hdr.toCsvHeader());
             bw.newLine();
@@ -26,10 +28,12 @@ public class BenchmarkRunner {
                 int[] a = generateArray(n, dist);
                 PerformanceTracker pt = sorter.sort(a);
                 if (!isSorted(a)) throw new IllegalStateException("Array not sorted");
+
                 bw.write(pt.toCsvRow("ShellSort", n, dist, scheme.name() + (swapInner ? "-SWAP" : "-SHIFT")));
                 bw.newLine();
             }
         }
+
         System.out.println("Done. Wrote results to " + out);
     }
 
